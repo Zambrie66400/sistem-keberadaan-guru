@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keberadaan Guru - SK Bukit Cermin</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .school-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.8),
+                inset 0 -1px 0 rgba(0,0,0,0.1),
+                0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+            border-bottom-color: #007bff;
+            color: #007bff;
+            box-shadow: 
+                inset 0 2px 0 rgba(255,255,255,0.9),
+                inset 0 -1px 0 rgba(0,123,255,0.2),
+                0 4px 8px rgba(0,123,255,0.1);
+        }
+
+        .tab-btn:hover {
+            background: linear-gradient(to bottom, #e9ecef, #dee2e6);
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.6),
+                inset 0 -1px 0 rgba(0,0,0,0.15),
+                0 3px 6px rgba(0,0,0,0.08);
+        }
+
+        .tab-content {
+            background: white;
+            border-radius: 0 0 10px 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-height: 600px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 
+                0 8px 25px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.8),
+                inset 0 -1px 0 rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            background-image: 
+                linear-gradient(white, white),
+                linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+            background-origin: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 12px 35px rgba(0,0,0,0.15),
+                inset 0 2px 0 rgba(255,255,255,0.9),
+                inset 0 -2px 0 rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.1),
+                inset 0 -1px 0 rgba(255,255,255,0.8),
+                0 1px 2px rgba(0,0,0,0.05);
+            background: linear-gradient(to bottom, #fafafa, #ffffff);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 
+                inset 0 2px 4px rgba(0,123,255,0.1),
+                inset 0 -1px 0 rgba(255,255,255,0.9),
+                0 0 0 3px rgba(0,123,255,0.1),
+                0 2px 8px rgba(0,123,255,0.15);
+            background: linear-gradient(to bottom, #f8fbff, #ffffff);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            box-shadow: 
+                0 4px 8px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.3),
+                inset 0 -1px 0 rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c82333, #a71e2a);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #1e7e34, #155724);
+            transform: translateY(-2px);
+        }
+
+        .teacher-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .teacher-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid #007bff;
+            box-shadow: 
+                0 4px 12px rgba(0,0,0,0.08),
+                inset 0 1px 0 rgba(255,255,255,0.7),
+                inset 0 -1px 0 rgba(0,0,0,0.05),
+                inset -1px 0 0 rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .teacher-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .attendance-percentage {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .percentage-high {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .percentage-medium {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+        }
+
+        .percentage-low {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-top: 4px solid #007bff;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .absence-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border-left: 4px solid #2196f3;
+        }
+
+        .reason-name {
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 5px;
+        }
+
+        .reason-count {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+
+        .perfect-attendance {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+        }
+
+        .perfect-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .perfect-teacher {
+            background: #4caf50;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .admin-controls {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+
+        .month-selector {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .access-denied {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #dc3545;
+            text-align: center;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .month-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info {
+                position: static;
+                margin: 10px auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="user-info" id="userInfo" style="display: none;">
+            <span id="userRole"></span> | <span id="userName"></span>
+        </div>
+        <div class="school-name">🏫 SK BUKIT CERMIN</div>
+        <div class="subtitle">Sistem Pengurusan Keberadaan Guru</div>
+        <div class="copyright">© 2025 ZAMBRIE BIN MOHAMMED - Hak Cipta Terpelihara</div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container">
+        <div class="card" style="max-width: 500px; margin: 50px auto;">
+            <div class="card-title">🔐 Log Masuk Sistem</div>
+            <div class="form-group">
+                <label class="form-label">Kata Laluan:</label>
+                <input type="password" class="form-input" id="loginPassword" placeholder="Masukkan kata laluan anda" onkeypress="handleLoginKeyPress(event)">
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width: 100%;">🔑 Log Masuk</button>
+            <div id="loginError" style="color: #dc3545; margin-top: 10px; text-align: center; display: none;">
+                Kata laluan tidak sah. Sila cuba lagi.
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9rem;">
+                <strong>Tahap Akses:</strong><br>
+                👨‍💼 <strong>Admin:</strong> Penuh akses (tambah/buang guru, rekod data)<br>
+                👩‍💼 <strong>Pentadbir:</strong> Lihat dan rekod data sahaja<br>
+                👨‍🏫 <strong>Guru:</strong> Lihat laporan sahaja
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="container" style="display: none;">
+        <div class="nav-tabs" id="navigationTabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">📊 Dashboard</button>
+            <button class="tab-btn" onclick="showTab('admin')" id="adminTab" style="display: none;">⚙️ Pentadbiran</button>
+            <button class="tab-btn" onclick="showTab('reports')">📈 Laporan</button>
+            <button class="tab-btn" onclick="showTab('analytics')">📋 Analisis</button>
+            <button class="tab-btn" onclick="logout()" style="background: #dc3545; color: white; margin-left: auto;">🚪 Log Keluar</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-panel">
+                <div class="month-selector">
+                    <label class="form-label">Pilih Bulan/Tahun:</label>
+                    <select class="form-select" id="yearSelect" onchange="updateMonthOptions(); updateDashboard()" style="width: 150px;">
+                    </select>
+                    <select class="form-select" id="monthSelect" onchange="updateDashboard()" style="width: 200px;">
+                    </select>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalTeachers">0</div>
+                        <div class="stat-label">Jumlah Guru</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="averageAttendance">100%</div>
+                        <div class="stat-label">Purata Keberadaan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="perfectAttendanceCount">0</div>
+                        <div class="stat-label">Keberadaan 100%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Keberadaan Guru Mengikut Individu</div>
+                    <div class="teacher-list" id="teacherAttendanceList">
+                        <div style="text-align: center; color: #6c757d; padding: 40px;">
+                            Tiada data guru. Sila tambah guru di tab Pentadbiran.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="perfect-attendance">
+                    <h3 style="color: #2e7d32; margin-bottom: 15px;">🏆 Guru Keberadaan 100%</h3>
+                    <div class="perfect-list" id="perfectAttendanceList">
+                        <div style="color: #666;">Tiada guru dengan keberadaan 100% buat masa ini.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div id="admin" class="tab-panel" style="display: none;">
+                <div id="adminAccessDenied" class="access-denied" style="display: none;">
+                    <h3>🚫 Akses Ditolak</h3>
+                    <p>Anda tidak mempunyai kebenaran untuk mengakses bahagian ini.</p>
+                    <p>Hanya Admin yang dibenarkan menguruskan guru dan sistem.</p>
+                </div>
+
+                <div id="adminContent">
+                    <div class="admin-controls">
+                        <h3 style="color: #e65100; margin-bottom: 20px;">⚠️ Kawasan Pentadbiran</h3>
+                        <p style="color: #bf360c;">Hanya pentadbir yang dibenarkan menggunakan fungsi ini.</p>
+                    </div>
+
+                    <div class="card" id="addTeacherCard">
+                        <div class="card-title">👨‍🏫 Tambah Guru Baru</div>
+                        <div class="form-group">
+                            <label class="form-label">Nama Guru:</label>
+                            <input type="text" class="form-input" id="teacherName" placeholder="Masukkan nama penuh guru">
+                        </div>
+                        <button class="btn btn-success" onclick="addTeacher()">➕ Tambah Guru</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">📝 Rekod Ketidakberadaan</div>
+                        <div class="form-group">
+                            <label class="form-label">Pilih Guru:</label>
+                            <select class="form-select" id="absenceTeacher">
+                                <option value="">Pilih guru...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tarikh:</label>
+                            <input type="date" class="form-input" id="absenceDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Sebab Ketidakberadaan:</label>
+                            <select class="form-select" id="absenceReason">
+                                <optgroup label="Tidak Dikira dalam Peratusan">
+                                    <option value="BEKERJA DARI RUMAH">BEKERJA DARI RUMAH</option>
+                                    <option value="BENGKEL">BENGKEL</option>
+                                    <option value="BERTUGAS DALAM KOKURIKULUM/KOAKADEMIK/SUKAN">BERTUGAS DALAM KOKURIKULUM/KOAKADEMIK/SUKAN</option>
+                                    <option value="COVID-19">COVID-19</option>
+                                    <option value="KURSUS">KURSUS</option>
+                                    <option value="MESYUARAT">MESYUARAT</option>
+                                    <option value="PENGAWAS PEPERIKSAAN">PENGAWAS PEPERIKSAAN</option>
+                                    <option value="PROSES PEMULIHAN DI JPN">PROSES PEMULIHAN DI JPN</option>
+                                    <option value="PROSES PEMULIHAN DI PPD">PROSES PEMULIHAN DI PPD</option>
+                                    <option value="TAKLIMAT">TAKLIMAT</option>
+                                    <option value="TUGAS RASI SEPERTI YANG DIARAHKAN OLEH PENTADBIRAN SEKOLAH/PPD/JPN/KPM">TUGAS RASI SEPERTI YANG DIARAHKAN OLEH PENTADBIRAN SEKOLAH/PPD/JPN/KPM</option>
+                                    <option value="CUTI TANPA REKOD">CUTI TANPA REKOD</option>
+                                    <option value="CUTI">CUTI</option>
+                                </optgroup>
+                                <optgroup label="Dikira dalam Peratusan">
+                                    <option value="CUTI BERSALIN">CUTI BERSALIN</option>
+                                    <option value="CUTI HAJI">CUTI HAJI</option>
+                                    <option value="CUTI KECEDERAAN">CUTI KECEDERAAN</option>
+                                    <option value="CUTI KECEMASAN AM">CUTI KECEMASAN AM</option>
+                                    <option value="CUTI KUARANTIN">CUTI KUARANTIN</option>
+                                    <option value="CUTI KURSUS SAMBILAN (PJJ)">CUTI KURSUS SAMBILAN (PJJ)</option>
+                                    <option value="CUTI KURSUS/BELAJAR">CUTI KURSUS/BELAJAR</option>
+                                    <option value="CUTI MENJAGA ANAK (CUTI TANPA GAJI)">CUTI MENJAGA ANAK (CUTI TANPA GAJI)</option>
+                                    <option value="CUTI REHAT">CUTI REHAT</option>
+                                    <option value="CUTI REHAT KHAS">CUTI REHAT KHAS</option>
+                                    <option value="CUTI SAKIT">CUTI SAKIT</option>
+                                    <option value="CUTI SAKIT LANJUTAN">CUTI SAKIT LANJUTAN</option>
+                                    <option value="CUTI TANPA GAJI">CUTI TANPA GAJI</option>
+                                    <option value="CUTI SEPARUH GAJI">CUTI SEPARUH GAJI</option>
+                                    <option value="CUTI TANPA GAJI IKUT PASANGAN">CUTI TANPA GAJI IKUT PASANGAN</option>
+                                    <option value="CUTI TIBI/KUSTA/BARAH">CUTI TIBI/KUSTA/BARAH</option>
+                                    <option value="CUTI UMRAH">CUTI UMRAH</option>
+                                    <option value="TAHAN/GANTUNG KERJA (TATATERTIB)">TAHAN/GANTUNG KERJA (TATATERTIB)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="recordAbsence()">📝 Rekod Ketidakberadaan</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">📋 Senarai Rekod Ketidakberadaan</div>
+                        <div class="month-selector">
+                            <label class="form-label">Pilih Bulan/Tahun untuk Paparan:</label>
+                            <select class="form-select" id="recordViewYear" onchange="updateAbsenceRecordsList()" style="width: 150px;">
+                            </select>
+                            <select class="form-select" id="recordViewMonth" onchange="updateAbsenceRecordsList()" style="width: 200px;">
+                            </select>
+                        </div>
+                        <div id="absenceRecordsList" style="background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 15px; overflow-x: auto;">
+                            <div style="text-align: center; color: #6c757d; padding: 20px;">
+                                Tiada rekod ketidakberadaan untuk dipaparkan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="manageTeachersCard">
+                        <div class="card-title">🗑️ Pengurusan Guru</div>
+                        <div class="teacher-list" id="adminTeacherList">
+                            <div style="text-align: center; color: #6c757d; padding: 40px;">
+                                Tiada guru untuk dipaparkan.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-panel" style="display: none;">
+                <div class="month-selector">
+                    <label class="form-label">Pilih Tempoh:</label>
+                    <select class="form-select" id="reportPeriod" onchange="updateReports()" style="width: 200px;">
+                        <option value="monthly">Bulanan</option>
+                        <option value="yearly">Tahunan</option>
+                    </select>
+                    <select class="form-select" id="reportYear" onchange="updateReportMonthOptions(); updateReports()" style="width: 150px;">
+                    </select>
+                    <select class="form-select" id="reportMonth" onchange="updateReports()" style="width: 200px;">
+                    </select>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Sebab Ketidakberadaan (Tertinggi ke Terendah)</div>
+                    <div class="absence-reasons" id="absenceReasonsChart">
+                        <div style="text-align: center; color: #6c757d; padding: 40px;">
+                            Tiada data ketidakberadaan untuk dipaparkan.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="card-title">📈 Graf Keberadaan Bulanan</div>
+                    <div id="monthlyChart" style="height: 300px; display: flex; align-items: center; justify-content: center; color: #6c757d;">
+                        Graf akan dipaparkan di sini apabila terdapat data.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-panel" style="display: none;">
+                <div class="month-selector">
+                    <label class="form-label">Pilih Tempoh untuk Analisis:</label>
+                    <select class="form-select" id="analyticsPeriod" onchange="updateAnalytics()" style="width: 200px;">
+                        <option value="monthly">Bulanan</option>
+                        <option value="yearly">Tahunan</option>
+                    </select>
+                    <select class="form-select" id="analyticsYear" onchange="updateAnalyticsMonthOptions(); updateAnalytics()" style="width: 150px;">
+                    </select>
+                    <select class="form-select" id="analyticsMonth" onchange="updateAnalytics()" style="width: 200px;">
+                    </select>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Analisis Sebab Ketidakberadaan (Peratusan)</div>
+                    <div class="absence-reasons" id="analyticsReasonsChart">
+                        <div style="text-align: center; color: #6c757d; padding: 40px;">
+                            Data analisis akan dipaparkan apabila terdapat rekod ketidakberadaan.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Perbandingan Bulanan</div>
+                    <div class="stats-grid" id="monthlyComparison">
+                        <div style="text-align: center; color: #6c757d; padding: 40px;">
+                            Data perbandingan akan dipaparkan apabila terdapat rekod ketidakberadaan.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Analisis Prestasi</div>
+                    <div id="performanceAnalysis">
+                        <div style="text-align: center; color: #6c757d; padding: 40px;">
+                            Analisis prestasi akan dipaparkan apabila terdapat data yang mencukupi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User authentication and access control
+        let currentUser = null;
+        const userCredentials = {
+            'sekolah2025admin': { role: 'admin', name: 'Administrator', level: 3 },
+            'sekolah2025head': { role: 'head', name: 'Pentadbir', level: 2 },
+            'guru2025view': { role: 'teacher', name: 'Guru', level: 1 }
+        };
+
+        // Data storage (in real implementation, this would be connected to cloud storage)
+        let teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+        let absenceRecords = JSON.parse(localStorage.getItem('absenceRecords') || '[]');
+
+        // Absence reasons that don't count towards percentage
+        const nonCountingReasons = [
+            'BEKERJA DARI RUMAH', 'BENGKEL', 'BERTUGAS DALAM KOKURIKULUM/KOAKADEMIK/SUKAN',
+            'COVID-19', 'KURSUS', 'MESYUARAT', 'PENGAWAS PEPERIKSAAN',
+            'PROSES PEMULIHAN DI JPN', 'PROSES PEMULIHAN DI PPD', 'TAKLIMAT',
+            'TUGAS RASI SEPERTI YANG DIARAHKAN OLEH PENTADBIRAN SEKOLAH/PPD/JPN/KPM',
+            'CUTI TANPA REKOD', 'CUTI'
+        ];
+
+        // Login functions
+        function handleLoginKeyPress(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        }
+
+        function login() {
+            const password = document.getElementById('loginPassword').value;
+            const user = userCredentials[password];
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                document.getElementById('userInfo').style.display = 'block';
+                document.getElementById('userRole').textContent = user.name;
+                document.getElementById('userName').textContent = getRoleDescription(user.role);
+                
+                setupUserInterface();
+                init();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('loginPassword').value = '';
+            }
+        }
+
+        function logout() {
+            if (confirm('Adakah anda pasti ingin log keluar?')) {
+                currentUser = null;
+                document.getElementById('loginScreen').style.display = 'block';
+                document.getElementById('mainApp').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'none';
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginError').style.display = 'none';
+                
+                // Reset to dashboard tab
+                showTab('dashboard');
+            }
+        }
+
+        function getRoleDescription(role) {
+            switch(role) {
+                case 'admin': return 'Akses Penuh';
+                case 'head': return 'Pentadbir Sekolah';
+                case 'teacher': return 'Guru';
+                default: return 'Pengguna';
+            }
+        }
+
+        function setupUserInterface() {
+            const adminTab = document.getElementById('adminTab');
+            const adminContent = document.getElementById('adminContent');
+            const adminAccessDenied = document.getElementById('adminAccessDenied');
+            const addTeacherCard = document.getElementById('addTeacherCard');
+            const manageTeachersCard = document.getElementById('manageTeachersCard');
+
+            // Show/hide admin tab based on user level
+            if (currentUser.level >= 2) { // Head and Admin can see admin tab
+                adminTab.style.display = 'block';
+            } else {
+                adminTab.style.display = 'none';
+            }
+
+            // Setup admin panel access
+            if (currentUser.level === 3) { // Admin - full access
+                adminContent.style.display = 'block';
+                adminAccessDenied.style.display = 'none';
+            } else if (currentUser.level === 2) { // Head - limited access
+                adminContent.style.display = 'block';
+                adminAccessDenied.style.display = 'none';
+                addTeacherCard.style.display = 'none'; // Hide add teacher
+                manageTeachersCard.style.display = 'none'; // Hide manage teachers
+            } else { // Teacher - no access
+                adminContent.style.display = 'none';
+                adminAccessDenied.style.display = 'block';
+            }
+        }
+
+        function checkAccess(requiredLevel) {
+            return currentUser && currentUser.level >= requiredLevel;
+        }
+
+        // Initialize year and month options
+        function initializeYearMonthSelectors() {
+            const currentYear = new Date().getFullYear();
+            const currentMonth = new Date().getMonth() + 1;
+            
+            // Populate year selectors (2025 onwards)
+            const yearSelect = document.getElementById('yearSelect');
+            const reportYearSelect = document.getElementById('reportYear');
+            const recordViewYearSelect = document.getElementById('recordViewYear');
+            const analyticsYearSelect = document.getElementById('analyticsYear');
+            
+            for (let year = 2025; year <= currentYear + 5; year++) {
+                const option1 = document.createElement('option');
+                option1.value = year;
+                option1.textContent = year;
+                yearSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = year;
+                option2.textContent = year;
+                reportYearSelect.appendChild(option2);
+                
+                const option3 = document.createElement('option');
+                option3.value = year;
+                option3.textContent = year;
+                recordViewYearSelect.appendChild(option3);
+                
+                const option4 = document.createElement('option');
+                option4.value = year;
+                option4.textContent = year;
+                analyticsYearSelect.appendChild(option4);
+            }
+            
+            // Set current year as default
+            yearSelect.value = currentYear;
+            reportYearSelect.value = currentYear;
+            recordViewYearSelect.value = currentYear;
+            analyticsYearSelect.value = currentYear;
+            
+            // Initialize month options
+            updateMonthOptions();
+            updateReportMonthOptions();
+            updateRecordViewMonthOptions();
+            updateAnalyticsMonthOptions();
+            
+            // Set current month as default
+            document.getElementById('monthSelect').value = currentMonth;
+            document.getElementById('reportMonth').value = currentMonth;
+            document.getElementById('recordViewMonth').value = currentMonth;
+            document.getElementById('analyticsMonth').value = currentMonth;
+        }
+        
+        function updateMonthOptions() {
+            const monthSelect = document.getElementById('monthSelect');
+            const months = [
+                { value: 1, name: 'Januari' },
+                { value: 2, name: 'Februari' },
+                { value: 3, name: 'Mac' },
+                { value: 4, name: 'April' },
+                { value: 5, name: 'Mei' },
+                { value: 6, name: 'Jun' },
+                { value: 7, name: 'Julai' },
+                { value: 8, name: 'Ogos' },
+                { value: 9, name: 'September' },
+                { value: 10, name: 'Oktober' },
+                { value: 11, name: 'November' },
+                { value: 12, name: 'Disember' }
+            ];
+            
+            monthSelect.innerHTML = '';
+            months.forEach(month => {
+                const option = document.createElement('option');
+                option.value = month.value;
+                option.textContent = month.name;
+                monthSelect.appendChild(option);
+            });
+        }
+        
+        function updateReportMonthOptions() {
+            const reportMonthSelect = document.getElementById('reportMonth');
+            const months = [
+                { value: 1, name: 'Januari' },
+                { value: 2, name: 'Februari' },
+                { value: 3, name: 'Mac' },
+                { value: 4, name: 'April' },
+                { value: 5, name: 'Mei' },
+                { value: 6, name: 'Jun' },
+                { value: 7, name: 'Julai' },
+                { value: 8, name: 'Ogos' },
+                { value: 9, name: 'September' },
+                { value: 10, name: 'Oktober' },
+                { value: 11, name: 'November' },
+                { value: 12, name: 'Disember' }
+            ];
+            
+            reportMonthSelect.innerHTML = '';
+            months.forEach(month => {
+                const option = document.createElement('option');
+                option.value = month.value;
+                option.textContent = month.name;
+                reportMonthSelect.appendChild(option);
+            });
+        }
+        
+        function updateRecordViewMonthOptions() {
+            const recordViewMonthSelect = document.getElementById('recordViewMonth');
+            const months = [
+                { value: 1, name: 'Januari' },
+                { value: 2, name: 'Februari' },
+                { value: 3, name: 'Mac' },
+                { value: 4, name: 'April' },
+                { value: 5, name: 'Mei' },
+                { value: 6, name: 'Jun' },
+                { value: 7, name: 'Julai' },
+                { value: 8, name: 'Ogos' },
+                { value: 9, name: 'September' },
+                { value: 10, name: 'Oktober' },
+                { value: 11, name: 'November' },
+                { value: 12, name: 'Disember' }
+            ];
+            
+            recordViewMonthSelect.innerHTML = '';
+            months.forEach(month => {
+                const option = document.createElement('option');
+                option.value = month.value;
+                option.textContent = month.name;
+                recordViewMonthSelect.appendChild(option);
+            });
+        }
+        
+        function updateAnalyticsMonthOptions() {
+            const analyticsMonthSelect = document.getElementById('analyticsMonth');
+            const months = [
+                { value: 1, name: 'Januari' },
+                { value: 2, name: 'Februari' },
+                { value: 3, name: 'Mac' },
+                { value: 4, name: 'April' },
+                { value: 5, name: 'Mei' },
+                { value: 6, name: 'Jun' },
+                { value: 7, name: 'Julai' },
+                { value: 8, name: 'Ogos' },
+                { value: 9, name: 'September' },
+                { value: 10, name: 'Oktober' },
+                { value: 11, name: 'November' },
+                { value: 12, name: 'Disember' }
+            ];
+            
+            analyticsMonthSelect.innerHTML = '';
+            months.forEach(month => {
+                const option = document.createElement('option');
+                option.value = month.value;
+                option.textContent = month.name;
+                analyticsMonthSelect.appendChild(option);
+            });
+        }
+
+        // Initialize the application
+        function init() {
+            initializeYearMonthSelectors();
+            updateTeacherSelects();
+            updateDashboard();
+            updateAdminTeacherList();
+            updateReports();
+            updateAbsenceRecordsList();
+            updateAnalytics();
+            
+            // Set current date as default
+            document.getElementById('absenceDate').value = new Date().toISOString().split('T')[0];
+        }
+
+        function showTab(tabName) {
+            // Hide all tab panels
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.style.display = 'none');
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected panel and activate tab
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        function addTeacher() {
+            if (!checkAccess(3)) {
+                alert('Anda tidak mempunyai kebenaran untuk menambah guru.');
+                return;
+            }
+
+            const name = document.getElementById('teacherName').value.trim();
+            if (!name) {
+                alert('Sila masukkan nama guru.');
+                return;
+            }
+            
+            if (teachers.find(t => t.name.toLowerCase() === name.toLowerCase())) {
+                alert('Guru dengan nama ini sudah wujud.');
+                return;
+            }
+            
+            const teacher = {
+                id: Date.now(),
+                name: name,
+                dateAdded: new Date().toISOString()
+            };
+            
+            teachers.push(teacher);
+            saveData();
+            
+            document.getElementById('teacherName').value = '';
+            updateTeacherSelects();
+            updateDashboard();
+            updateAdminTeacherList();
+            
+            alert('Guru berjaya ditambah!');
+        }
+
+        function removeTeacher(teacherId) {
+            if (!checkAccess(3)) {
+                alert('Anda tidak mempunyai kebenaran untuk membuang guru.');
+                return;
+            }
+
+            if (confirm('Adakah anda pasti ingin membuang guru ini? Semua rekod ketidakberadaan akan turut dipadam.')) {
+                teachers = teachers.filter(t => t.id !== teacherId);
+                absenceRecords = absenceRecords.filter(r => r.teacherId !== teacherId);
+                saveData();
+                
+                updateTeacherSelects();
+                updateDashboard();
+                updateAdminTeacherList();
+                updateReports();
+                
+                alert('Guru dan semua rekod berkaitan telah dipadam.');
+            }
+        }
+
+        function recordAbsence() {
+            if (!checkAccess(2)) {
+                alert('Anda tidak mempunyai kebenaran untuk merekod ketidakberadaan.');
+                return;
+            }
+
+            const teacherId = document.getElementById('absenceTeacher').value;
+            const date = document.getElementById('absenceDate').value;
+            const reason = document.getElementById('absenceReason').value;
+            
+            if (!teacherId || !date || !reason) {
+                alert('Sila lengkapkan semua maklumat.');
+                return;
+            }
+            
+            // Check if record already exists for this teacher and date
+            const existingRecord = absenceRecords.find(r => 
+                r.teacherId == teacherId && r.date === date
+            );
+            
+            if (existingRecord) {
+                if (confirm('Rekod untuk guru ini pada tarikh tersebut sudah wujud. Adakah anda ingin menggantikannya?')) {
+                    existingRecord.reason = reason;
+                } else {
+                    return;
+                }
+            } else {
+                const record = {
+                    id: Date.now(),
+                    teacherId: parseInt(teacherId),
+                    date: date,
+                    reason: reason,
+                    countsTowardsPercentage: !nonCountingReasons.includes(reason)
+                };
+                
+                absenceRecords.push(record);
+            }
+            
+            saveData();
+            updateDashboard();
+            updateReports();
+            updateAbsenceRecordsList();
+            updateAnalytics();
+            
+            // Reset form
+            document.getElementById('absenceTeacher').value = '';
+            document.getElementById('absenceDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('absenceReason').value = '';
+            
+            alert('Rekod ketidakberadaan berjaya disimpan!');
+        }
+
+        function updateTeacherSelects() {
+            const select = document.getElementById('absenceTeacher');
+            select.innerHTML = '<option value="">Pilih guru...</option>';
+            
+            teachers.forEach(teacher => {
+                const option = document.createElement('option');
+                option.value = teacher.id;
+                option.textContent = teacher.name;
+                select.appendChild(option);
+            });
+        }
+
+        function updateDashboard() {
+            const selectedYear = document.getElementById('yearSelect').value;
+            const selectedMonth = document.getElementById('monthSelect').value;
+            const year = selectedYear;
+            const month = selectedMonth;
+            
+            // Update total teachers
+            document.getElementById('totalTeachers').textContent = teachers.length;
+            
+            // Calculate attendance for each teacher
+            const teacherAttendanceList = document.getElementById('teacherAttendanceList');
+            const perfectAttendanceList = document.getElementById('perfectAttendanceList');
+            
+            if (teachers.length === 0) {
+                teacherAttendanceList.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 40px;">Tiada data guru. Sila tambah guru di tab Pentadbiran.</div>';
+                perfectAttendanceList.innerHTML = '<div style="color: #666;">Tiada guru dengan keberadaan 100% buat masa ini.</div>';
+                document.getElementById('averageAttendance').textContent = '100%';
+                document.getElementById('perfectAttendanceCount').textContent = '0';
+                return;
+            }
+            
+            let totalPercentage = 0;
+            let perfectCount = 0;
+            const perfectTeachers = [];
+            
+            teacherAttendanceList.innerHTML = '';
+            
+            teachers.forEach(teacher => {
+                const percentage = calculateAttendancePercentage(teacher.id, year, month);
+                totalPercentage += percentage;
+                
+                if (percentage === 100) {
+                    perfectCount++;
+                    perfectTeachers.push(teacher.name);
+                }
+                
+                const teacherCard = document.createElement('div');
+                teacherCard.className = 'teacher-card';
+                
+                let percentageClass = 'percentage-high';
+                if (percentage < 89) percentageClass = 'percentage-medium';
+                if (percentage < 70) percentageClass = 'percentage-low';
+                
+                teacherCard.innerHTML = `
+                    <div class="teacher-name">${teacher.name}</div>
+                    <div class="attendance-percentage ${percentageClass}">
+                        ${percentage.toFixed(1)}%
+                    </div>
+                `;
+                
+                teacherAttendanceList.appendChild(teacherCard);
+            });
+            
+            // Update average attendance
+            const averageAttendance = teachers.length > 0 ? (totalPercentage / teachers.length) : 100;
+            document.getElementById('averageAttendance').textContent = averageAttendance.toFixed(1) + '%';
+            document.getElementById('perfectAttendanceCount').textContent = perfectCount;
+            
+            // Update perfect attendance list
+            if (perfectTeachers.length > 0) {
+                perfectAttendanceList.innerHTML = '';
+                perfectTeachers.forEach(name => {
+                    const span = document.createElement('span');
+                    span.className = 'perfect-teacher';
+                    span.textContent = name;
+                    perfectAttendanceList.appendChild(span);
+                });
+            } else {
+                perfectAttendanceList.innerHTML = '<div style="color: #666;">Tiada guru dengan keberadaan 100% buat masa ini.</div>';
+            }
+        }
+
+        function calculateAttendancePercentage(teacherId, year, month) {
+            // Get working days in month (assuming 22 working days per month)
+            const workingDays = 22;
+            
+            // Count ONLY absence days that count towards percentage
+            const countingAbsenceDays = absenceRecords.filter(record => {
+                const recordDate = new Date(record.date);
+                return record.teacherId === teacherId &&
+                       recordDate.getFullYear() == year &&
+                       (recordDate.getMonth() + 1) == month &&
+                       record.countsTowardsPercentage === true;
+            }).length;
+            
+            const attendanceDays = workingDays - countingAbsenceDays;
+            return Math.max(0, (attendanceDays / workingDays) * 100);
+        }
+
+        function updateAdminTeacherList() {
+            const adminList = document.getElementById('adminTeacherList');
+            
+            if (teachers.length === 0) {
+                adminList.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 40px;">Tiada guru untuk dipaparkan.</div>';
+                return;
+            }
+            
+            adminList.innerHTML = '';
+            
+            teachers.forEach(teacher => {
+                const teacherCard = document.createElement('div');
+                teacherCard.className = 'teacher-card';
+                teacherCard.innerHTML = `
+                    <div class="teacher-name">${teacher.name}</div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-danger" onclick="removeTeacher(${teacher.id})" ${!checkAccess(3) ? 'style="display: none;"' : ''}>
+                            🗑️ Buang Guru
+                        </button>
+                    </div>
+                `;
+                adminList.appendChild(teacherCard);
+            });
+        }
+
+        function updateReports() {
+            const period = document.getElementById('reportPeriod').value;
+            const selectedYear = document.getElementById('reportYear').value;
+            const selectedMonth = document.getElementById('reportMonth').value;
+            
+            updateAbsenceReasonsChart(period, selectedYear, selectedMonth);
+        }
+
+        function updateAbsenceReasonsChart(period, selectedYear, selectedMonth) {
+            const reasonsChart = document.getElementById('absenceReasonsChart');
+            
+            // Count reasons
+            const reasonCounts = {};
+            let totalRecords = 0;
+            
+            absenceRecords.forEach(record => {
+                const recordDate = new Date(record.date);
+                const recordYear = recordDate.getFullYear();
+                const recordMonth = recordDate.getMonth() + 1;
+                
+                if (period === 'monthly') {
+                    if (recordYear != selectedYear || recordMonth != selectedMonth) return;
+                } else {
+                    if (recordYear != selectedYear) return;
+                }
+                
+                reasonCounts[record.reason] = (reasonCounts[record.reason] || 0) + 1;
+                totalRecords++;
+            });
+            
+            // Sort by count (highest to lowest)
+            const sortedReasons = Object.entries(reasonCounts)
+                .sort(([,a], [,b]) => b - a);
+            
+            if (sortedReasons.length === 0) {
+                reasonsChart.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 40px;">Tiada data ketidakberadaan untuk dipaparkan.</div>';
+                return;
+            }
+            
+            reasonsChart.innerHTML = '';
+            
+            sortedReasons.forEach(([reason, count]) => {
+                const percentage = ((count / totalRecords) * 100).toFixed(1);
+                const reasonCard = document.createElement('div');
+                reasonCard.className = 'reason-card';
+                reasonCard.innerHTML = `
+                    <div class="reason-name">${reason}</div>
+                    <div class="reason-count">${count} (${percentage}%)</div>
+                `;
+                reasonsChart.appendChild(reasonCard);
+            });
+        }
+
+        function updateAbsenceRecordsList() {
+            const selectedYear = document.getElementById('recordViewYear').value;
+            const selectedMonth = document.getElementById('recordViewMonth').value;
+            const recordsList = document.getElementById('absenceRecordsList');
+            
+            // Filter records for selected month/year
+            const filteredRecords = absenceRecords.filter(record => {
+                const recordDate = new Date(record.date);
+                return recordDate.getFullYear() == selectedYear &&
+                       (recordDate.getMonth() + 1) == selectedMonth;
+            });
+            
+            if (filteredRecords.length === 0) {
+                recordsList.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 20px;">Tiada rekod ketidakberadaan untuk dipaparkan.</div>';
+                return;
+            }
+            
+            // Sort records by date
+            filteredRecords.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            let recordsHTML = `
+                <table style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr style="background: #007bff; color: white;">
+                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">NAMA GURU</th>
+                            <th style="padding: 12px; text-align: center; border: 1px solid #ddd;">TARIKH</th>
+                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">SEBAB</th>
+                            <th style="padding: 12px; text-align: center; border: 1px solid #ddd;">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            filteredRecords.forEach(record => {
+                const teacher = teachers.find(t => t.id === record.teacherId);
+                const teacherName = teacher ? teacher.name : 'Guru Tidak Dikenali';
+                const status = record.countsTowardsPercentage ? 'COUNTED' : 'EXCUSED';
+                const statusColor = record.countsTowardsPercentage ? '#dc3545' : '#28a745';
+                
+                // Format date to dd.mm.yyyy
+                const date = new Date(record.date);
+                const formattedDate = `${date.getDate().toString().padStart(2, '0')}.${(date.getMonth() + 1).toString().padStart(2, '0')}.${date.getFullYear()}`;
+                
+                recordsHTML += `
+                    <tr style="background: white;">
+                        <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">${teacherName}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${formattedDate}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${record.reason}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: ${statusColor}; font-weight: bold;">${status}</td>
+                    </tr>
+                `;
+            });
+            
+            recordsHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            recordsList.innerHTML = recordsHTML;
+        }
+        
+        function updateAnalytics() {
+            const period = document.getElementById('analyticsPeriod').value;
+            const selectedYear = document.getElementById('analyticsYear').value;
+            const selectedMonth = document.getElementById('analyticsMonth').value;
+            
+            updateAnalyticsReasonsChart(period, selectedYear, selectedMonth);
+        }
+        
+        function updateAnalyticsReasonsChart(period, selectedYear, selectedMonth) {
+            const reasonsChart = document.getElementById('analyticsReasonsChart');
+            
+            // Filter records based on period
+            const filteredRecords = absenceRecords.filter(record => {
+                const recordDate = new Date(record.date);
+                const recordYear = recordDate.getFullYear();
+                const recordMonth = recordDate.getMonth() + 1;
+                
+                if (period === 'monthly') {
+                    return recordYear == selectedYear && recordMonth == selectedMonth;
+                } else {
+                    return recordYear == selectedYear;
+                }
+            });
+            
+            if (filteredRecords.length === 0) {
+                reasonsChart.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 40px;">Data analisis akan dipaparkan apabila terdapat rekod ketidakberadaan.</div>';
+                return;
+            }
+            
+            // Count reasons
+            const reasonCounts = {};
+            let totalRecords = filteredRecords.length;
+            
+            filteredRecords.forEach(record => {
+                reasonCounts[record.reason] = (reasonCounts[record.reason] || 0) + 1;
+            });
+            
+            // Sort by count (highest to lowest)
+            const sortedReasons = Object.entries(reasonCounts)
+                .sort(([,a], [,b]) => b - a);
+            
+            reasonsChart.innerHTML = '';
+            
+            sortedReasons.forEach(([reason, count]) => {
+                const percentage = ((count / totalRecords) * 100).toFixed(1);
+                const reasonCard = document.createElement('div');
+                reasonCard.className = 'reason-card';
+                reasonCard.innerHTML = `
+                    <div class="reason-name">${reason}</div>
+                    <div class="reason-count">${percentage}%</div>
+                `;
+                reasonsChart.appendChild(reasonCard);
+            });
+        }
+
+        function saveData() {
+            localStorage.setItem('teachers', JSON.stringify(teachers));
+            localStorage.setItem('absenceRecords', JSON.stringify(absenceRecords));
+        }
+
+        // Initialize the application when page loads
+        window.onload = function() {
+            // Show login screen by default
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('mainApp').style.display = 'none';
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b5feddd18eb4d0',t:'MTc1OTkzMDI1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
